@@ -1,0 +1,126 @@
+{
+  "database_groups": {
+    "all_reportdbs": ["reportdb", "reportdb1", "reportdb2", "reportdb3", "reportdb4", "reportdb5", "reportdb6", "reportdb7", "reportdb8", "reportdb9", "reportdb10"],
+    "odd_reportdbs": ["reportdb1", "reportdb3", "reportdb5", "reportdb7", "reportdb9"],
+    "even_reportdbs": ["reportdb", "reportdb2", "reportdb4", "reportdb6", "reportdb8", "reportdb10"]
+  },
+  "databases": {
+    "reportdb": {
+      "driver": "org.postgresql.Driver",
+      "url": "jdbc:postgresql://localhost:5432/reportdb",
+      "jar_path": "/path/to/postgresql-jdbc.jar",
+      "username": "username",
+      "password": "your_password"
+    },
+    "reportdb1": {
+      "driver": "org.postgresql.Driver",
+      "url": "jdbc:postgresql://localhost:5432/reportdb1",
+      "jar_path": "/path/to/postgresql-jdbc.jar",
+      "username": "username1",
+      "password": "your_password"
+    },
+    "reportdb2": {
+      "driver": "org.postgresql.Driver",
+      "url": "jdbc:postgresql://localhost:5432/reportdb2",
+      "jar_path": "/path/to/postgresql-jdbc.jar",
+      "username": "username2",
+      "password": "your_password"
+    },
+    "reportdb3": {
+      "driver": "org.postgresql.Driver",
+      "url": "jdbc:postgresql://localhost:5432/reportdb3",
+      "jar_path": "/path/to/postgresql-jdbc.jar",
+      "username": "username3",
+      "password": "your_password"
+    },
+    "reportdb4": {
+      "driver": "org.postgresql.Driver",
+      "url": "jdbc:postgresql://localhost:5432/reportdb4",
+      "jar_path": "/path/to/postgresql-jdbc.jar",
+      "username": "username4",
+      "password": "your_password"
+    },
+    "reportdb5": {
+      "driver": "org.postgresql.Driver",
+      "url": "jdbc:postgresql://localhost:5432/reportdb5",
+      "jar_path": "/path/to/postgresql-jdbc.jar",
+      "username": "username5",
+      "password": "your_password"
+    },
+    "reportdb6": {
+      "driver": "org.postgresql.Driver",
+      "url": "jdbc:postgresql://localhost:5432/reportdb6",
+      "jar_path": "/path/to/postgresql-jdbc.jar",
+      "username": "username6",
+      "password": "your_password"
+    },
+    "reportdb7": {
+      "driver": "org.postgresql.Driver",
+      "url": "jdbc:postgresql://localhost:5432/reportdb7",
+      "jar_path": "/path/to/postgresql-jdbc.jar",
+      "username": "username7",
+      "password": "your_password"
+    },
+    "reportdb8": {
+      "driver": "org.postgresql.Driver",
+      "url": "jdbc:postgresql://localhost:5432/reportdb8",
+      "jar_path": "/path/to/postgresql-jdbc.jar",
+      "username": "username8",
+      "password": "your_password"
+    },
+    "reportdb9": {
+      "driver": "org.postgresql.Driver",
+      "url": "jdbc:postgresql://localhost:5432/reportdb9",
+      "jar_path": "/path/to/postgresql-jdbc.jar",
+      "username": "username9",
+      "password": "your_password"
+    },
+    "reportdb10": {
+      "driver": "org.postgresql.Driver",
+      "url": "jdbc:postgresql://localhost:5432/reportdb10",
+      "jar_path": "/path/to/postgresql-jdbc.jar",
+      "username": "username10",
+      "password": "your_password"
+    }
+  },
+  "output_file": "reports/consolidated_report.xlsx",
+  "max_workers": 5,
+  "queries": [
+    {
+      "name": "user_report",
+      "sql": "SELECT * FROM users WHERE created_at >= CURRENT_DATE - INTERVAL '30 days'",
+      "database": "all_reportdbs",
+      "worksheet": "Users",
+      "start_row": 0,
+      "start_col": 0,
+      "write_strategy": "row"
+    },
+    {
+      "name": "sales_report",
+      "sql": "SELECT * FROM sales WHERE sale_date >= '2024-01-01'",
+      "database": ["reportdb", "reportdb3", "reportdb5", "reportdb7"],
+      "worksheet": "Sales",
+      "start_row": 0,
+      "start_col": 0,
+      "write_strategy": "row"
+    },
+    {
+      "name": "inventory_report",
+      "sql": "SELECT * FROM inventory WHERE stock_level < 10",
+      "database": "even_reportdbs",
+      "worksheet": "Inventory",
+      "start_row": 0,
+      "start_col": 0,
+      "write_strategy": "column"
+    },
+    {
+      "name": "transaction_report",
+      "sql": "SELECT * FROM transactions WHERE amount > 1000",
+      "database": "reportdb",
+      "worksheet": "Transactions",
+      "start_row": 0,
+      "start_col": 0,
+      "write_strategy": "row"
+    }
+  ]
+}

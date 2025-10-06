@@ -1,0 +1,68 @@
+{
+  "database_groups": {
+    "all_reportdbs": ["reportdb", "reportdb1", "reportdb2", "reportdb3", "reportdb4", "reportdb5", "reportdb6", "reportdb7", "reportdb8", "reportdb9", "reportdb10"],
+    "odd_reportdbs": ["reportdb1", "reportdb3", "reportdb5", "reportdb7", "reportdb9"],
+    "even_reportdbs": ["reportdb", "reportdb2", "reportdb4", "reportdb6", "reportdb8", "reportdb10"],
+    "critical_dbs": ["reportdb", "reportdb5", "reportdb10"]
+  },
+  "databases": {
+    "reportdb": {
+      "driver": "org.postgresql.Driver",
+      "url": "jdbc:postgresql://localhost:5432/reportdb",
+      "jar_path": "/path/to/postgresql-jdbc.jar",
+      "username": "username",
+      "password": "your_password"
+    },
+    "reportdb1": {
+      "driver": "org.postgresql.Driver",
+      "url": "jdbc:postgresql://localhost:5432/reportdb1",
+      "jar_path": "/path/to/postgresql-jdbc.jar",
+      "username": "username1",
+      "password": "your_password"
+    }
+  },
+  "output_file": "reports/consolidated_report.xlsx",
+  "max_workers": 5,
+  "queries": [
+    {
+      "name": "user_report",
+      "sql": "SELECT user_id, username, email, created_at FROM users WHERE active = true",
+      "database": "all_reportdbs",
+      "worksheet": "Users",
+      "start_row": 0,
+      "start_col": 0,
+      "write_strategy": "row",
+      "description": "All databases in parallel, append rows"
+    },
+    {
+      "name": "sales_summary",
+      "sql": "SELECT product_id, SUM(quantity) as total_qty, SUM(amount) as total_amount FROM sales GROUP BY product_id",
+      "database": "critical_dbs",
+      "worksheet": "Sales",
+      "start_row": 0,
+      "start_col": 0,
+      "write_strategy": "column",
+      "description": "Critical databases in parallel, append columns"
+    },
+    {
+      "name": "inventory_check",
+      "sql": "SELECT item_id, item_name, stock_level FROM inventory WHERE stock_level < 10",
+      "database": ["reportdb", "reportdb3", "reportdb5"],
+      "worksheet": "Inventory",
+      "start_row": 0,
+      "start_col": 0,
+      "write_strategy": "row",
+      "description": "Specific databases sequentially, append rows"
+    },
+    {
+      "name": "master_summary",
+      "sql": "SELECT COUNT(*) as total_orders, SUM(amount) as total_revenue FROM orders",
+      "database": "reportdb",
+      "worksheet": "Summary",
+      "start_row": 0,
+      "start_col": 0,
+      "write_strategy": "row",
+      "description": "Single database"
+    }
+  ]
+}

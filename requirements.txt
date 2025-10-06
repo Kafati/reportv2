@@ -1,0 +1,15 @@
+# JDBC Connectivity
+jaydebeapi==1.2.3
+
+# JVM Management (required for shared JVM across threads)
+JPype1==1.5.0
+
+# Data Processing
+pandas==2.2.0
+numpy==1.26.4
+
+# Excel File Writing
+openpyxl==3.1.2
+
+# Optional: For better performance with large datasets
+# xlsxwriter==3.2.0
